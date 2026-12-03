@@ -11,6 +11,11 @@ OpenGL Driver Version:			3dfx OpenGL RE-ICD		(v1.0.0.0762)
 
 Release Notes
 =======================================================================
+Version 1.7
+- Jedi knight/Misteries of the sith fetch 8bit resolutions then 16bit and has a limit on the table. Since Ive added so many, it would max out at 1280x720 for 16bit/hw. Hidden some 8bit resolutions from DirectDraw modetable. Hidden are 720x576, 768x480, 856x480, 960x720, 1152x864, 1280x720, 1280x800, 1680x1050, 1792x1344, 1856x1392, 1920x1200, 1920x1440, 1960x840, 2096x900, 2304x960, 2560x1080
+
+Release Notes
+=======================================================================
 Version 1.6
 - Removed 120hz refresh from 1960x840
 - Removed the 120hz limit from 3DFX16VS.DRV, so now 144hz can be set if the monitor supports it.
