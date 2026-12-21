@@ -1,5 +1,5 @@
 Voodoo4/5 Wide Driver
-Version 1.6
+Version 1.7
 
 **************************************************************************************************************************************
 Voodoo Series Driver Kit:			1.0
@@ -13,6 +13,8 @@ Release Notes
 =======================================================================
 Version 1.7
 - Jedi knight/Misteries of the sith fetch 8bit resolutions then 16bit and has a limit on the table. Since Ive added so many, it would max out at 1280x720 for 16bit/hw. Hidden some 8bit resolutions from DirectDraw modetable. Hidden are 720x576, 768x480, 856x480, 960x720, 1152x864, 1280x720, 1280x800, 1680x1050, 1792x1344, 1856x1392, 1920x1200, 1920x1440, 1960x840, 2096x900, 2304x960, 2560x1080
+- Added a toggle, to disable hidding directDraw 8bit resolution hiding
+- Added Grand Theft Auto win 3dfx patch
 
 Release Notes
 =======================================================================
