@@ -4,17 +4,23 @@ Version 1.7
 **************************************************************************************************************************************
 Voodoo Series Driver Kit:			1.0
 Voodoo Series Win9x 2D/3D Display Drivers:	4.13.01.0028
+DirectX Driver:					4.12.01.0676
 Glide 2.X Driver:				1.00.01.0107		(glide2->glide3 wrapper)
-Glide 3.X Driver:				3.10.00.40409		(Glide sourceForge project)
+Glide 3.X Driver:				3.10.00.40410		(Glide sourceForge project)
 OpenGL Driver Version:			3dfx OpenGL RE-ICD		(v1.0.0.0762)
 **************************************************************************************************************************************
 
 Release Notes
 =======================================================================
 Version 1.7
-- Jedi knight/Misteries of the sith fetch 8bit resolutions then 16bit and has a limit on the table. Since Ive added so many, it would max out at 1280x720 for 16bit/hw. Hidden some 8bit resolutions from DirectDraw modetable. Hidden are 720x576, 768x480, 856x480, 960x720, 1152x864, 1280x720, 1280x800, 1680x1050, 1792x1344, 1856x1392, 1920x1200, 1920x1440, 1960x840, 2096x900, 2304x960, 2560x1080
 - Added a toggle, to disable hidding directDraw 8bit resolution hiding
+Jedi knight/Misteries of the sith fetch 8bit resolutions then 16bit and has a limit on the table. Since Ive added so many, it would max out at 1280x720 for 16bit/hw. Hidden some 8bit resolutions from DirectDraw modetable. Hidden are 720x576, 768x480, 856x480, 960x720, 1152x864, 1280x720, 1280x800, 1680x1050, 1792x1344, 1856x1392, 1920x1200, 1920x1440, 1960x840, 2096x900, 2304x960, 2560x1080 
 - Added Grand Theft Auto win 3dfx patch
+- Glide performance optimizations UT 62fps->67fps
+- New DirectX/Direct3d(3DFX32VS.DLL) based of 4.12.01.0675 sources, that were never complete.
+  This was 3dfx update of existing driver with DirectX 8 update.
+  Also added a bunch of performance optimizations.
+- Trilinear can now be toggled from 3dfx tools, for d3d too. Default is enabled. And now it can do dithering too.
 
 Release Notes
 =======================================================================

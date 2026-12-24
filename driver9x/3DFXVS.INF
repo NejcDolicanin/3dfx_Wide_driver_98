@@ -691,14 +691,6 @@ HKR,"TIMINGS\2560,1080\60Hz",Supported,,"BPP+8+16+32,DDRAW"
 HKR,"TIMINGS\2560,1080\70Hz",,,"2720,2608,2640,1111,1083,1093,8,211700000,7000,8,39441"
 HKR,"TIMINGS\2560,1080\70Hz",Supported,,"BPP+8+16+32,DDRAW"
 
-;NOTE: 2048 by 1536 is NOT supported in 32 bit modes on Voodoo3
-;HKR,"TIMINGS\2048,1536\60Hz",,,"2504,2096,2312,1597,1537,1540,0,239933000,6000,8,41587"
-;HKR,"TIMINGS\2048,1536\60Hz",Supported,,"BPP+8+16+32,DDRAW"
-;HKR,"TIMINGS\2048,1536\75Hz",,,"2656,2112,2328,1606,1537,1540,0,319915000,7500,8,51278"
-;HKR,"TIMINGS\2048,1536\75Hz",Supported,,"BPP+8+16+32,DDRAW"
-;HKR,"TIMINGS\2048,1536\85Hz",,,"2568,2048,2232,1586,1536,1539,0,346000000,8495,8,54612"
-;HKR,"TIMINGS\2048,1536\85Hz",Supported,,"BPP+8+16+32,DDRAW"
-
 ; Windows Desktop Modes end
 
 
@@ -812,15 +804,15 @@ HKR,DEFAULT,RefreshRate,,"60"
 ;;Hide some 8 bpp modes from the DirectDraw mode list (3dfx16vs.drv, FX_HIDE_DDRAW8_RES)
 HKR,DEFAULT\"Hide 8-bit DirectDraw modes",Control,,"Combo"
 HKR,DEFAULT\"Hide 8-bit DirectDraw modes",List,,"%Disable%,%Enable%"
-HKR,DEFAULT\"Hide 8-bit DirectDraw modes",Value,,"1"
-HKR,DEFAULT\"Hide 8-bit DirectDraw modes",Default,,"1"
+HKR,DEFAULT\"Hide 8-bit DirectDraw modes",Value,,"0"
+HKR,DEFAULT\"Hide 8-bit DirectDraw modes",Default,,"0"
 HKR,DEFAULT\"Hide 8-bit DirectDraw modes",Localisation,,"Hide 8-bit DirectDraw modes"
 HKR,DEFAULT\"Hide 8-bit DirectDraw modes","Tweak Map",,"0,1"
 HKR,DEFAULT\"Hide 8-bit DirectDraw modes","Tweak Value",,"FX_HIDE_DDRAW8_RES"
-HKR,DEFAULT\"Hide 8-bit DirectDraw modes","Default On Boot",,"1"
-HKR,DEFAULT\"Hide 8-bit DirectDraw modes","Previous Value",,"1"
-HKR,DEFAULT\"Hide 8-bit DirectDraw modes","Help",,"Some games (Dark forces 2) have a limited list of resolutions. So this limits 8bit ones, so that 16bit are further populated. If you have some issues with other games, disable this."
-HKR,DEFAULT,FX_HIDE_DDRAW8_RES,,"1"
+HKR,DEFAULT\"Hide 8-bit DirectDraw modes","Default On Boot",,"0"
+HKR,DEFAULT\"Hide 8-bit DirectDraw modes","Previous Value",,"0"
+HKR,DEFAULT\"Hide 8-bit DirectDraw modes","Help",,"Some games (Dark forces 2) have a limited list of resolutions. So this limits 8bit ones, so that 16bit are further populated. Enable this, is the list of resolutions is too small for 16bit modes (Jedi knight games)"
+HKR,DEFAULT,FX_HIDE_DDRAW8_RES,,"0"
 
 ;Direct 3D
 
@@ -951,6 +943,16 @@ HKR,D3D\%GuardBandClippingD3D%,"Tweak Value",,"SSTH3_GUARDBAND_CLIPPING"
 HKR,D3D\%GuardBandClippingD3D%,"Tweak Map",,"0,1"
 HKR,D3D\%GuardBandClippingD3D%,"HTML Help",,"hh ms-its:3dfx%20Voodoo5%20Help.chm::/Advanced%20Features/3dfx%20Tools%20Advanced%20Features%20Help.htm#D3D_GUARDCLIPD3D"
 HKR,D3D,SSTH3_GUARDBAND_CLIPPING,,"1"
+
+;D3D trilinear mode (SSTH3_TRILINEAR_MODE: 0 bilinear, 1 LOD dithering, 2 trilinear)
+HKR,D3D\"D3D Trilinear texture filtering",Control,,"Combo"
+HKR,D3D\"D3D Trilinear texture filtering",List,,"Bilinear fallback,LOD Dithering,Trilinear"
+HKR,D3D\"D3D Trilinear texture filtering",Value,,"2"
+HKR,D3D\"D3D Trilinear texture filtering",Default,,"2"
+HKR,D3D\"D3D Trilinear texture filtering","Tweak Value",,"SSTH3_TRILINEAR_MODE"
+HKR,D3D\"D3D Trilinear texture filtering","Tweak Map",,"0,1,2"
+HKR,D3D\"D3D Trilinear texture filtering","Help",,"Trilinear texture filtering mode. Fallback to Bilinear filtering, LOD Dither between mips, Allow Trilinear if requested. Trilinear halves the fill rate of single textured surfaces."
+HKR,D3D,SSTH3_TRILINEAR_MODE,,"2"
 
 ;vsync
 HKR,D3D\%Vsync%,Control,,"Combo"
@@ -1131,18 +1133,6 @@ HKR,Glide\"%Vsync%","Tweak Map",,"*,0,1"
 HKR,Glide\"%Vsync%","Tweak Value",,"FX_GLIDE_SWAPINTERVAL"
 HKR,Glide\"%Vsync%","HTML Help",,"hh ms-its:3dfx%20Voodoo5%20Help.chm::/Advanced%20Features/3dfx%20Tools%20Advanced%20Features%20Help.htm#Glide_VSync"
 HKR,Glide,FX_GLIDE_SWAPINTERVAL,,"0"
-
-;Guardband clipping
-;HKR,Glide\"OpenGl Guardband Clipping",Control,,"Combo"
-;HKR,Glide\"OpenGl Guardband Clipping",List,,"%Disable%,%Enable%"
-;HKR,Glide\"OpenGl Guardband Clipping",Value,,"0"
-;HKR,Glide\"OpenGl Guardband Clipping",Default,,"0"
-;HKR,Glide\"OpenGl Guardband Clipping",Performance,,"1"
-;HKR,Glide\"OpenGl Guardband Clipping",Quality,,"0"
-;HKR,Glide\"OpenGl Guardband Clipping","Tweak Value",,"FX_GL_GUARDBAND_ENABLED"
-;HKR,Glide\"OpenGl Guardband Clipping","Tweak Map",,"0,1"
-;HKR,Glide\"OpenGl Guardband Clipping","Help",,"This setting can improve performance by reducing the amount of clipping calculations performed by the CPU. (This setting should not be enabled with Hidden Surface Removal)"
-;HKR,Glide,FX_GL_GUARDBAND_ENABLED,,"0"
 
 HKR,Glide\"Glide Guardband Clipping",Control,,"Combo"
 HKR,Glide\"Glide Guardband Clipping",List,,"%Disable%,%Enable%"
