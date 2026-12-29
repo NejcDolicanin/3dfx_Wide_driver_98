@@ -2,6 +2,7 @@
 ; 3dfxvs.inf
 ;
 ; Installation inf for the 3dfx Interactive, Inc. VSA based Adapters.
+; Windows 98
 ;
 ; Copyright 2026 - https://github.com/NejcDolicanin/3dfx_Wide_driver_98
 ;-----------------------------------------------------------------------
@@ -14,7 +15,7 @@ ClassGUID={4D36E968-E325-11CE-BFC1-08002BE10318}
 Provider=%Mfg%
 ;CatalogFile=3dfxvs.cat
 ;mm/dd/yyyy
-DriverVer=12/27/2026
+DriverVer=12/30/2026
 
 [DestinationDirs]
 DefaultDestDir   = 11    ; LDID_SYS
@@ -299,8 +300,6 @@ HKR,"MODES\32\2560,1080"
 ;HKR,"MODES\32\2048,1536"
 
 HKR,"TIMINGS",OptimalRefreshLimit,,"60"
-;HKR,"TIMINGS",OptimalRefreshLimit,,"75"
-;HKR,"TIMINGS",OptimalRefreshLimit,,"144"
 HKR,"TIMINGS\640,480\60Hz",,,"800,656,752,525,490,492,12,25175000,5994,8,12246"
 HKR,"TIMINGS\640,480\60Hz",AltDFP,,"0xa3,0x4f,0x60,0x8c,0x68,0x1c,0x20,0xb3,0x60,0x70,0x01,0xdf,0x67,0x88,0x20,0x00,0xcf,0x21,0x29,0x6b,0x00,120"
 HKR,"TIMINGS\640,480\60Hz",Supported,,"BPP+8+16+32,DDRAW,TVO_DESK,TVO_DD,NTSC,PAL,DFP_DESK,DFP_DD"
@@ -693,7 +692,6 @@ HKR,"TIMINGS\2560,1080\70Hz",Supported,,"BPP+8+16+32,DDRAW"
 
 ; Windows Desktop Modes end
 
-
 ; Windows Direct Draw Modes begin
 ; NOTE: 8 and 16 bit 320x200, 320x240, 400x300, 512x384, and 640x400 are REQUIRED by WHQL! 
 
@@ -944,15 +942,15 @@ HKR,D3D\%GuardBandClippingD3D%,"Tweak Map",,"0,1"
 HKR,D3D\%GuardBandClippingD3D%,"HTML Help",,"hh ms-its:3dfx%20Voodoo5%20Help.chm::/Advanced%20Features/3dfx%20Tools%20Advanced%20Features%20Help.htm#D3D_GUARDCLIPD3D"
 HKR,D3D,SSTH3_GUARDBAND_CLIPPING,,"1"
 
-;D3D trilinear mode (SSTH3_TRILINEAR_MODE: 0 bilinear, 1 LOD dithering, 2 trilinear)
-HKR,D3D\"D3D Trilinear texture filtering",Control,,"Combo"
-HKR,D3D\"D3D Trilinear texture filtering",List,,"Bilinear fallback,LOD Dithering,Trilinear"
-HKR,D3D\"D3D Trilinear texture filtering",Value,,"2"
-HKR,D3D\"D3D Trilinear texture filtering",Default,,"2"
-HKR,D3D\"D3D Trilinear texture filtering","Tweak Value",,"SSTH3_TRILINEAR_MODE"
-HKR,D3D\"D3D Trilinear texture filtering","Tweak Map",,"0,1,2"
-HKR,D3D\"D3D Trilinear texture filtering","Help",,"Trilinear texture filtering mode. Fallback to Bilinear filtering, LOD Dither between mips, Allow Trilinear if requested. Trilinear halves the fill rate of single textured surfaces."
-HKR,D3D,SSTH3_TRILINEAR_MODE,,"2"
+;Software TnL (SSTH3_GEOMETRY_ASSIST: 0 off, 2 SSE/3DNow transform and lighting in the driver; 1 = reference C code, not listed)
+HKR,D3D\"Software TnL",Control,,"Combo"
+HKR,D3D\"Software TnL",List,,"Disable,Enable"
+HKR,D3D\"Software TnL",Value,,"0"
+HKR,D3D\"Software TnL",Default,,"0"
+HKR,D3D\"Software TnL","Tweak Value",,"SSTH3_GEOMETRY_ASSIST"
+HKR,D3D\"Software TnL","Tweak Map",,"0,2"
+HKR,D3D\"Software TnL","Help",,"Transform and lighting done by the driver on the CPU (SSE or 3DNow). Direct3D 7 games then see a hardware TnL device."
+HKR,D3D,SSTH3_GEOMETRY_ASSIST,,"0"
 
 ;vsync
 HKR,D3D\%Vsync%,Control,,"Combo"
@@ -1144,18 +1142,6 @@ HKR,Glide\"Glide Guardband Clipping","Tweak Value",,"FX_GLIDE_GBC"
 HKR,Glide\"Glide Guardband Clipping","Tweak Map",,"0,1"
 HKR,Glide\"Glide Guardband Clipping","HTML Help",,"This setting can improve performance by reducing the amount of clipping calculations performed by the CPU."
 HKR,Glide,FX_GLIDE_GBC,,"1"
-
-;HSR
-;HKR,Glide\"Hidden Surface Removal",Control,,"Combo"
-;HKR,Glide\"Hidden Surface Removal",List,,"%Disable%,Conservative Tiling,Non-Aggressive Tiling,Semi-Aggressive Tiling,Aggressive Tiling"
-;HKR,Glide\"Hidden Surface Removal",Value,,"0"
-;HKR,Glide\"Hidden Surface Removal",Default,,"0"
-;HKR,Glide\"Hidden Surface Removal",Performance,,"1"
-;HKR,Glide\"Hidden Surface Removal",Quality,,"0"
-;HKR,Glide\"Hidden Surface Removal","Tweak Value",,"FX_GL_HSR"
-;HKR,Glide\"Hidden Surface Removal","Tweak Map",,"0,1,2,3,4"
-;HKR,Glide\"Hidden Surface Removal","HTML Help",,"hh ms-its:3dfx%20Voodoo5%20Help.chm::/Advanced%20Features/3dfx%20Tools%20Advanced%20Features%20Help.htm#Glide_HSR"
-;HKR,Glide,FX_GL_HSR,,"0"
 
 ;Screenshot
 HKR,Glide\"%SCAPKEY%",Control,,"Combo"
