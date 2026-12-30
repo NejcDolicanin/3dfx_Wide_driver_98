@@ -7,7 +7,7 @@ Voodoo Series Win9x 2D/3D Display Drivers:	4.13.01.0028
 DirectX Driver:					4.12.01.0676
 Glide 2.X Driver:				1.00.01.0107		(glide2->glide3 wrapper)
 Glide 3.X Driver:				3.10.00.40410		(Glide sourceForge project)
-OpenGL Driver Version:			3dfx OpenGL RE-ICD		(v1.0.0.0762)
+OpenGL Driver Version:			3dfx OpenGL RE-ICD		(v1.0.0.0763)
 **************************************************************************************************************************************
 
 Release Notes
@@ -20,7 +20,8 @@ Jedi knight/Misteries of the sith fetch 8bit resolutions then 16bit and has a li
 - New DirectX/Direct3d(3DFX32VS.DLL) based of 4.12.01.0675 sources, that were never complete.
   This was 3dfx update of existing driver with DirectX 8 update.
   Also added a bunch of performance optimizations.
-- Trilinear can now be toggled from 3dfx tools, for d3d too. Default is enabled. And now it can do dithering too.
+- Added Software TnL toggle "Geometry assist" as 3dfx would call it. And some improvements to it. This toggles the driver reporting hardware TnL support 
+  and instead of microsoft directX implementation it runs on the drivers. Still software ofc. Its a tiny bit faster (3d mark High geometry + max lights test).
 
 Release Notes
 =======================================================================
